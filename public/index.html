@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="I Still Can't Sleep — A tribute to Taxi Driver (1976)">
+    <title>I Still Can't Sleep</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            color: #d4c5a9;
+            cursor: default;
+        }
+
+        /* ── Background Video Layer ── */
+        #bg-video {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: 0;
+            filter: blur(15px) brightness(0.4);
+            transition: filter 2.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #bg-video.clear {
+            filter: blur(0px) brightness(0.65);
+        }
+
+        /* ── Grain Overlay ── */
+        .grain {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.06;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 128px 128px;
+        }
+
+        /* ── Interaction Layer ── */
+        .interaction-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            opacity: 1;
+            transition: opacity 1.6s ease-out;
+        }
+
+        .interaction-layer.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .title {
+            font-size: clamp(0.65rem, 1.8vw, 1rem);
+            font-weight: 200;
+            letter-spacing: 1.2em;
+            text-transform: uppercase;
+            color: rgba(212, 197, 169, 0.5);
+            text-indent: 1.2em;
+            user-select: none;
+        }
+
+        .start-btn {
+            background: none;
+            border: 1px solid rgba(212, 197, 169, 0.2);
+            color: rgba(212, 197, 169, 0.7);
+            font-family: 'Inter', monospace;
+            font-size: clamp(0.6rem, 1.2vw, 0.8rem);
+            font-weight: 300;
+            letter-spacing: 0.55em;
+            text-indent: 0.55em;
+            padding: 1em 2.8em;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.5s ease;
+            user-select: none;
+        }
+
+        .start-btn:hover {
+            border-color: rgba(212, 197, 169, 0.5);
+            color: rgba(212, 197, 169, 1);
+            box-shadow: 0 0 40px rgba(212, 197, 169, 0.05);
+        }
+
+        .start-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* ── Credit Layer ── */
+        .credit {
+            position: fixed;
+            bottom: 2rem;
+            left: 2.5rem;
+            z-index: 3;
+            font-size: 0.6rem;
+            font-weight: 300;
+            letter-spacing: 0.35em;
+            color: rgba(212, 197, 169, 0.3);
+            text-transform: uppercase;
+            opacity: 0;
+            transition: opacity 2.5s ease-in 1s;
+            user-select: none;
+        }
+
+        .credit.visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Video -->
+    <video id="bg-video" autoplay loop muted playsinline>
+        <source src="https://assets.351419564.xyz/taxi.mp4" type="video/mp4">
+    </video>
+
+    <!-- Film Grain -->
+    <div class="grain"></div>
+
+    <!-- Center UI -->
+    <div class="interaction-layer" id="interaction">
+        <h1 class="title">I Still Can't Sleep</h1>
+        <button class="start-btn" id="start-btn">[ START THE METER ]</button>
+    </div>
+
+    <!-- Bottom-left Credit -->
+    <div class="credit" id="credit">Taxi Driver (1976) // Bernard Herrmann</div>
+
+    <script>
+        (function () {
+            const video = document.getElementById('bg-video');
+            const btn = document.getElementById('start-btn');
+            const interaction = document.getElementById('interaction');
+            const credit = document.getElementById('credit');
+
+            btn.addEventListener('click', function () {
+                // Unmute & play
+                video.muted = false;
+                video.play();
+
+                // Clear the blur
+                video.classList.add('clear');
+
+                // Fade out center UI
+                interaction.classList.add('hidden');
+
+                // Fade in credit
+                credit.classList.add('visible');
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
